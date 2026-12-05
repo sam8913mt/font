@@ -118,16 +118,37 @@ const englishStyles = [
   makeEnglishStyle("Bubble", (text) => applyLunicodeToLatin(text, "bubbles"), "حروف و رقم‌های لاتین با حباب‌های یونیکد.", "Unicode تزئینی"),
   makeEnglishStyle("Square Marks", (text) => applyLunicodeToLatin(text, "squares"), "نشان‌های مربعی ترکیبی دور حروف لاتین.", "Unicode تزئینی"),
   makeEnglishStyle("Rounded Square", (text) => applyLunicodeToLatin(text, "roundsquares"), "قاب‌های گرد یونیکد دور حروف لاتین.", "Unicode تزئینی"),
-  makeEnglishStyle("Bent Letters", (text) => applyLunicodeToLatin(text, "bent"), "حروف لاتین با شکل‌های جایگزین و خاص.", "Unicode تزئینی")
+  makeEnglishStyle("Bent Letters", (text) => applyLunicodeToLatin(text, "bent"), "حروف لاتین با شکل‌های جایگزین و خاص.", "Unicode تزئینی"),
+  makeEnglishStyle("Bold Serif Frame", (text) => "✦ " + unicodeMapper(alphabetFromCodePoint(0x1D400), alphabetFromCodePoint(0x1D41A))(text) + " ✦", "حروف بولد سریف با قاب ستاره‌ای.", "Unicode تزئینی"),
+  makeEnglishStyle("Italic Serif Frame", (text) => "‹ " + unicodeMapper("𝐴𝐵𝐶𝐷𝐸𝐹𝐺𝐻𝐼𝐽𝐾𝐿𝑀𝑁𝑂𝑃𝑄𝑅𝑆𝑇𝑈𝑉𝑊𝑋𝑌𝑍", "𝑎𝑏𝑐𝑑𝑒𝑓𝑔ℎ𝑖𝑗𝑘𝑙𝑚𝑛𝑜𝑝𝑞𝑟𝑠𝑡𝑢𝑣𝑤𝑥𝑦𝑧")(text) + " ›", "حروف ایتالیک سریف در قاب باریک.", "Unicode تزئینی"),
+  makeEnglishStyle("Script Star Trail", (text) => "⋆ " + unicodeMapper(scriptUpper, scriptLower)(text) + " ⋆", "دست‌نویس یونیکد همراه با ستاره.", "Unicode تزئینی"),
+  makeEnglishStyle("Bold Script Arrows", (text) => "➶ " + unicodeMapper(alphabetFromCodePoint(0x1D4D0), alphabetFromCodePoint(0x1D4EA))(text) + " ➷", "دست‌نویس ضخیم با فلش‌های کناری.", "Unicode تزئینی"),
+  makeEnglishStyle("Fraktur Book Frame", (text) => "『 " + unicodeMapper(frakturUpper, "𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷")(text) + " 』", "گوتیک یونیکد در قاب نقل‌قول.", "Unicode تزئینی"),
+  makeEnglishStyle("Bold Fraktur Shards", (text) => "⟡ " + unicodeMapper(alphabetFromCodePoint(0x1D56C), alphabetFromCodePoint(0x1D586))(text) + " ⟡", "گوتیک ضخیم با دو نگین.", "Unicode تزئینی"),
+  makeEnglishStyle("Double-struck Diamond", (text) => "◇ " + unicodeMapper(doubleStruckUpper, "𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫")(text) + " ◇", "دوبل‌خط با قاب لوزی.", "Unicode تزئینی"),
+  makeEnglishStyle("Sans Italic Halo", (text) => "◌ " + unicodeMapper(alphabetFromCodePoint(0x1D608), alphabetFromCodePoint(0x1D622))(text) + " ◌", "بدون‌سریف مایل در قاب حلقه‌ای.", "Unicode تزئینی"),
+  makeEnglishStyle("Circled Glyphs", (text) => applyLunicodeToLatin(text, "bubbles"), "هر حرف داخل حباب یونیکد.", "Unicode تزئینی"),
+  makeEnglishStyle("Rounded Square Glyphs", (text) => applyLunicodeToLatin(text, "roundsquares"), "حروف داخل قاب‌های مربع‌گرد ترکیبی.", "Unicode تزئینی"),
+  makeEnglishStyle("Double Bubble", (text) => "◉ " + applyLunicodeToLatin(text, "bubbles") + " ◉", "حباب‌های یونیکد با قاب حلقه‌ای.", "Unicode تزئینی"),
+  makeEnglishStyle("Negative Circle Frame", (text) => "⟮ " + unicodeMapper(alphabetFromCodePoint(0x1F150), "abcdefghijklmnopqrstuvwxyz")(text) + " ⟯", "حروف بزرگ دایره‌پر با قاب بیرونی.", "Unicode تزئینی"),
+  makeEnglishStyle("Negative Square Frame", (text) => "⟦ " + unicodeMapper(alphabetFromCodePoint(0x1F170), "abcdefghijklmnopqrstuvwxyz")(text) + " ⟧", "حروف بزرگ مربع‌پر در قاب دولایه.", "Unicode تزئینی"),
+  makeEnglishStyle("Fullwidth Double Corner", (text) => "【 " + unicodeMapper(alphabetFromCodePoint(0xFF21), alphabetFromCodePoint(0xFF41))(text) + " 】", "حروف پهن با قاب چهارگوش.", "Unicode تزئینی"),
+  makeEnglishStyle("Monospace Flight", (text) => "↠ " + unicodeMapper(alphabetFromCodePoint(0x1D670), alphabetFromCodePoint(0x1D68A))(text) + " ↞", "مونو‌اسپیس با فلش‌های دوطرفه.", "Unicode تزئینی"),
+  makeEnglishStyle("Tiny Star Caps", (text) => "✦ " + unicodeMapper(smallCaps, smallCaps)(text).toUpperCase() + " ✦", "حروف کوچک‌نما همراه با ستاره.", "Unicode تزئینی"),
+  makeEnglishStyle("Upside-down Spark", (text) => "✧ " + applyLunicodeToLatin(text, "flip") + " ✧", "وارونهٔ ۱۸۰ درجه با قاب ستاره‌ای.", "Unicode تزئینی"),
+  makeEnglishStyle("Mirror Frame", (text) => "⟪ " + applyLunicodeToLatin(text, "mirror") + " ⟫", "حروف آینه‌ای در قاب دوخط.", "Unicode تزئینی"),
+  makeEnglishStyle("Bent Crown", (text) => "♛ " + applyLunicodeToLatin(text, "bent") + " ♛", "حروف جایگزین خاص با قاب تاج.", "Unicode تزئینی"),
+  makeEnglishStyle("Italic Script Frame", (text) => "❧ " + unicodeMapper(scriptUpper, scriptLower)(text) + " ❧", "دست‌نویس یونیکد در قاب برگ‌مانند.", "Unicode تزئینی")
 ];
 
-function makePersianStyle(name, prefix, suffix, help, tone, label = "قاب تزئینی") {
+function makePersianStyle(name, prefix, suffix, help, tone, label = "فونت + قاب") {
   return {
     name,
     category: "persian",
     label,
     help,
     tone,
+    font: ["vazirmatn", "estedad", "sahel", "shabnam", "amiri"][tone % 5],
     transform: (text) => prefix + text + suffix
   };
 }
@@ -199,6 +220,7 @@ function makeCard(style, index, output) {
   const card = document.createElement("article");
   card.className = "style-card tone-" + (style.tone ?? (index % 8));
   card.dataset.kind = style.category;
+  if (style.font) card.dataset.font = style.font;
   card.tabIndex = 0;
   card.setAttribute("aria-label", style.name + "، " + style.label + "؛ برای کپی‌کردن Enter یا Space را بزن");
   card.setAttribute("aria-keyshortcuts", "Enter Space");
