@@ -196,7 +196,38 @@ const persianStyles = [
   makePersianStyle("قاب سه‌نقطه", "⁖ ", " ⁖", "نشان نقطه‌ای ظریف.", 7)
 ];
 
-const styles = englishStyles.concat(persianStyles);
+function orderStyles(stylesToOrder, preferredNames) {
+  const positions = new Map(preferredNames.map((name, index) => [name, index]));
+  if (positions.size !== stylesToOrder.length || stylesToOrder.some((style) => !positions.has(style.name))) {
+    return stylesToOrder;
+  }
+  return stylesToOrder.slice().sort((first, second) => positions.get(first.name) - positions.get(second.name));
+}
+
+const englishStyleOrder = [
+  "Bold Fraktur Shards", "Fraktur Book Frame", "Bold Fraktur", "Fraktur",
+  "Bold Script Arrows", "Italic Script Frame", "Script Star Trail", "Bold Script Frame", "Bold Script", "Script",
+  "Bold Serif Frame", "Double-struck Diamond", "Double-struck Frame", "Double-struck",
+  "Bold Italic", "Bold", "Italic", "Italic Serif Frame", "Bold Sans Frame", "Sans-serif Bold Italic", "Sans-serif Bold",
+  "Sans Italic Halo", "Sans-serif Italic", "Sans-serif", "Monospace Flight", "Monospace Frame", "Monospace",
+  "Bent Crown", "Bent Letters", "Upside-down Spark", "Upside-down", "Mirror Frame", "Mirror",
+  "Double Bubble", "Bubble", "Circled Glyphs", "Rounded Square Glyphs", "Rounded Square", "Square Marks",
+  "Negative Circle Frame", "Negative Circled", "Bold Circled", "Circled", "Negative Square Frame", "Negative Squared", "Squared",
+  "Fullwidth Double Corner", "Fullwidth Frame", "Fullwidth", "Square Frame", "Angle Brackets", "Diamond Frame", "Sparkle Frame",
+  "Double Underline", "Underline", "Dotted", "Tilde Overlay", "Slash Overlay", "Strikethrough",
+  "Parenthesized Capitals", "Parenthesized", "Circled Lowercase", "Spaced Small Caps", "Tiny Star Caps", "Small Caps",
+  "Superscript", "Subscript", "Regional Letters"
+];
+
+const persianStyleOrder = [
+  "قاب شاهانه", "قاب گلبرگ", "قاب بال‌دار", "ستارهٔ دنباله‌دار", "قاب ستاره‌باران", "قاب نیم‌ماه", "درخشش", "ماه و شب",
+  "قاب موج و گل", "قاب دوبل لوزی", "نشان لوزی", "قاب نقل‌قول", "قاب آینه‌ای", "قاب دوخط", "قاب براکتی", "قاب چهارگوش",
+  "قاب ستاره‌ای باریک", "نشان پرتو", "نشان گل", "گل ستاره‌ای", "قاب شکوفه", "نشان خورشید", "نشان الماس",
+  "نشان ستارهٔ هشت‌پر", "نشان برگ", "درخشش ریز", "قاب نگین", "قاب نرم", "قاب خواندن", "قاب گوشه‌دار",
+  "قاب پرانتزی", "دو پرانتز", "قاب نقطه‌چین", "قاب موج‌دار", "نشان موج", "نشان مرکزی", "لوزی کوچک", "قاب طلایی", "قاب سه‌نقطه", "ستارهٔ روشن"
+];
+
+const styles = orderStyles(englishStyles, englishStyleOrder).concat(orderStyles(persianStyles, persianStyleOrder));
 let activeFilter = "all";
 let toastTimer = 0;
 let nameLogTimer = 0;
