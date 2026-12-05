@@ -1,6 +1,6 @@
 # اسم‌نگار
 
-ابزار استایل‌دادن به نام با ۸۲ نمونهٔ انگلیسی و فارسی. رابط سایت با HTML، CSS و JavaScript ساده ساخته شده و برای GitHub Pages آماده است.
+ابزار استایل‌دادن به نام با ۸۸ نمونهٔ انگلیسی و فارسی. رابط سایت با HTML، CSS و JavaScript ساده ساخته شده و برای GitHub Pages آماده است.
 
 ## فایل‌ها
 
@@ -10,6 +10,9 @@
 - admin.html پنل ورود و گزارش‌ها
 - admin.js اتصال پنل به Supabase Auth و Data API
 - supabase-schema.sql جدول و سیاست‌های دسترسی Supabase
+- vendor/lunicode.js چند تبدیل Unicode برگرفته از پروژهٔ MIT Lunicode.js
+
+تبدیل‌های flip، mirror، bubbles، squares، roundsquares و bent از [Lunicode.js](https://github.com/combatwombat/Lunicode.js) آمده‌اند؛ مجوز و انتساب در vendor/Lunicode.LICENSE نگهداری شده است.
 
 ## راه‌اندازی Supabase
 

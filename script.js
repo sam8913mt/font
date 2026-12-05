@@ -54,6 +54,11 @@ function overlayLatin(mark) {
   )).join("");
 }
 
+function applyLunicodeToLatin(text, toolName) {
+  const tool = window.Lunicode.tools[toolName];
+  return text.replace(/[A-Za-z0-9][A-Za-z0-9\s.,!?'"'-]*/g, (latinRun) => tool.encode(latinRun));
+}
+
 const scriptUpper = "𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵";
 const scriptLower = "𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏";
 const frakturUpper = "𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ";
@@ -107,7 +112,13 @@ const englishStyles = [
   makeEnglishStyle("Bold Sans Frame", (text) => "⟦ " + unicodeMapper(alphabetFromCodePoint(0x1D5D4), alphabetFromCodePoint(0x1D5EE))(text) + " ⟧", "حروف بدون سریف ضخیم در قاب.", "Unicode تزئینی"),
   makeEnglishStyle("Double-struck Frame", (text) => "⋆ " + unicodeMapper(doubleStruckUpper, "𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫")(text) + " ⋆", "حروف دوبل‌خط با ستاره.", "Unicode تزئینی"),
   makeEnglishStyle("Circled Lowercase", unicodeMapper("ABCDEFGHIJKLMNOPQRSTUVWXYZ", alphabetFromCodePoint(0x24D0)), "دایره‌های کوچک با حفظ حروف بزرگ.", "Unicode تزئینی"),
-  makeEnglishStyle("Square Frame", (text) => "▣ " + text + " ▣", "متن اصلی میان دو نشان مربعی.", "قاب تزئینی")
+  makeEnglishStyle("Square Frame", (text) => "▣ " + text + " ▣", "متن اصلی میان دو نشان مربعی.", "قاب تزئینی"),
+  makeEnglishStyle("Upside-down", (text) => applyLunicodeToLatin(text, "flip"), "حروف لاتین چرخیده؛ بخش‌های غیرلاتین ثابت می‌مانند.", "Unicode تزئینی"),
+  makeEnglishStyle("Mirror", (text) => applyLunicodeToLatin(text, "mirror"), "حروف لاتین آینه‌ای؛ بخش‌های غیرلاتین ثابت می‌مانند.", "Unicode تزئینی"),
+  makeEnglishStyle("Bubble", (text) => applyLunicodeToLatin(text, "bubbles"), "حروف و رقم‌های لاتین با حباب‌های یونیکد.", "Unicode تزئینی"),
+  makeEnglishStyle("Square Marks", (text) => applyLunicodeToLatin(text, "squares"), "نشان‌های مربعی ترکیبی دور حروف لاتین.", "Unicode تزئینی"),
+  makeEnglishStyle("Rounded Square", (text) => applyLunicodeToLatin(text, "roundsquares"), "قاب‌های گرد یونیکد دور حروف لاتین.", "Unicode تزئینی"),
+  makeEnglishStyle("Bent Letters", (text) => applyLunicodeToLatin(text, "bent"), "حروف لاتین با شکل‌های جایگزین و خاص.", "Unicode تزئینی")
 ];
 
 function makePersianStyle(name, prefix, suffix, help, tone, label = "قاب تزئینی") {
