@@ -178,6 +178,8 @@ const persianStyles = [
 const styles = englishStyles.concat(persianStyles);
 let activeFilter = "all";
 let toastTimer = 0;
+let nameLogTimer = 0;
+let lastLoggedName = "";
 
 function toPersianDigits(value) {
   return String(value).replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
@@ -193,7 +195,7 @@ function matchesSearch(style, query) {
   return haystack.includes(query.toLocaleLowerCase());
 }
 
-function makeCard(style, index, output, sourceName) {
+function makeCard(style, index, output) {
   const card = document.createElement("article");
   card.className = "style-card tone-" + (style.tone ?? (index % 8));
   card.dataset.kind = style.category;
@@ -237,16 +239,16 @@ function makeCard(style, index, output, sourceName) {
   card.append(meta, sample, footer);
   card.addEventListener("click", (event) => {
     if (event.target.closest("button")) return;
-    copyToClipboard(output, sourceName, style.name);
+    copyToClipboard(output);
   });
   card.addEventListener("keydown", (event) => {
     if (event.target !== card || (event.key !== "Enter" && event.key !== " ")) return;
     event.preventDefault();
-    copyToClipboard(output, sourceName, style.name);
+    copyToClipboard(output);
   });
   copyButton.addEventListener("click", (event) => {
     event.stopPropagation();
-    copyToClipboard(output, sourceName, style.name);
+    copyToClipboard(output);
   });
   return card;
 }
@@ -272,7 +274,7 @@ function renderResults() {
   visibleStyles.forEach((style) => {
     const styleIndex = styles.indexOf(style);
     const output = style.transform(name);
-    styleGrid.append(makeCard(style, styleIndex, output, name.trim()));
+    styleGrid.append(makeCard(style, styleIndex, output));
   });
 
   resultsSummary.textContent = toPersianDigits(visibleStyles.length) + " استایل";
@@ -323,7 +325,22 @@ async function logNameUse(name, styleName) {
   if (!response.ok) throw new Error("Name log could not be saved.");
 }
 
-async function copyToClipboard(value, sourceName, styleName) {
+async function logEnteredName() {
+  const name = nameInput.value.trim();
+  if (!name) {
+    lastLoggedName = "";
+    return;
+  }
+  if (name === lastLoggedName) return;
+  try {
+    await logNameUse(name, "نام وارد شد");
+    lastLoggedName = name;
+  } catch (error) {
+    // Keep name entry and copying usable if the logging service is unavailable.
+  }
+}
+
+async function copyToClipboard(value) {
   try {
     if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
       try {
@@ -334,19 +351,22 @@ async function copyToClipboard(value, sourceName, styleName) {
     } else {
       copyWithFallback(value);
     }
-    try {
-      await logNameUse(sourceName, styleName);
-      showToast("کپی شد و در گزارش ثبت شد");
-    } catch (error) {
-      showToast("کپی شد؛ ثبت گزارش انجام نشد", true);
-    }
+    showToast("کپی شد");
   } catch (error) {
     showToast("کپی انجام نشد؛ دوباره تلاش کن.", true);
   }
 }
 
 nameForm.addEventListener("submit", (event) => event.preventDefault());
-nameInput.addEventListener("input", renderResults);
+nameInput.addEventListener("input", () => {
+  renderResults();
+  window.clearTimeout(nameLogTimer);
+  nameLogTimer = window.setTimeout(logEnteredName, 900);
+});
+nameInput.addEventListener("blur", () => {
+  window.clearTimeout(nameLogTimer);
+  logEnteredName();
+});
 searchInput.addEventListener("input", renderResults);
 clearButton.addEventListener("click", () => {
   nameInput.value = "";
