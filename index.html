@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b14">
+  <meta name="description" content="نامت را با ده‌ها استایل یونیکد و قاب فارسی تزئینی کن و با یک کلیک کپی کن.">
+  <title>اسم‌نگار — استایل نام تو</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="اسم‌نگار، صفحهٔ اصلی">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <path d="M18 3.8 21.7 14.3 32.2 18l-10.5 3.7L18 32.2l-3.7-10.5L3.8 18l10.5-3.7L18 3.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <circle cx="18" cy="18" r="3.3" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">اسم‌نگار</span>
+      </a>
+      <div class="header-note">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>رایگان و آمادهٔ استفاده</span>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-kicker">
+          <span class="kicker-line" aria-hidden="true"></span>
+          <span>کارگاه کوچکِ اسم‌های خاص</span>
+          <span class="kicker-spark" aria-hidden="true">✦</span>
+        </div>
+        <h1 id="page-title">اسمت رو <span>استایل‌دار</span> کن</h1>
+        <p class="hero-copy">یک اسم، کلی حال‌وهوای تازه. بنویسش، استایلت رو پیدا کن و با یک کلیک بردار.</p>
+        <div class="hero-details" aria-label="ویژگی‌ها">
+          <span><span class="detail-check" aria-hidden="true">✓</span> بدون ثبت‌نام</span>
+          <span><span class="detail-check" aria-hidden="true">✓</span> کپی با یک کلیک</span>
+          <span><span class="detail-check" aria-hidden="true">✓</span> ۸۲ استایل آماده</span>
+        </div>
+      </section>
+
+      <section class="generator-panel" aria-labelledby="generator-title">
+        <div class="panel-topline" aria-hidden="true"></div>
+        <div class="panel-heading">
+          <div class="heading-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 19 14.8 4.7a1.8 1.8 0 0 1 3 .1l1.5 2.4a1.8 1.8 0 0 1-.2 2.2L9.2 19H5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="m12.2 8.5 4.5 3" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M4.5 21h15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2 id="generator-title">از اسم خودت شروع کن</h2>
+            <p>نتیجه‌ها هم‌زمان با تایپ آماده می‌شن.</p>
+          </div>
+          <span class="panel-step" aria-hidden="true">01</span>
+        </div>
+
+        <form id="nameForm" class="name-form" novalidate>
+          <label for="nameInput">نام یا کلمه‌ات</label>
+          <div class="input-wrap">
+            <input id="nameInput" name="name" type="text" maxlength="40" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="نامت را اینجا بنویس…" aria-describedby="field-help charCount">
+            <button id="clearButton" class="clear-button" type="button" aria-label="پاک کردن نام" title="پاک کردن">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="m6 6 8 8m0-8-8 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+          <div class="field-footer">
+            <span id="field-help">تا ۴۰ نویسه وارد کن؛ پیش‌نمایش فوریه.</span>
+            <span id="charCount" class="character-count" aria-live="polite">۰ / ۴۰</span>
+          </div>
+          <p class="privacy-note">با زدن «کپی»، نام و استایل انتخابی برای گزارش استفاده در پنل ذخیره می‌شود.</p>
+        </form>
+
+        <div class="filter-row">
+          <div class="language-filters" role="group" aria-label="فیلتر زبان استایل‌ها">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">
+              همه <span class="filter-count" data-count="all">۶۰</span>
+            </button>
+            <button class="filter-button" type="button" data-filter="english" aria-pressed="false">
+              <span lang="en" dir="ltr">English</span><span class="filter-count" data-count="english">۳۰</span>
+            </button>
+            <button class="filter-button" type="button" data-filter="persian" aria-pressed="false">
+              فارسی <span class="filter-count" data-count="persian">۳۰</span>
+            </button>
+          </div>
+          <div class="search-wrap">
+            <label class="visually-hidden" for="searchInput">جستجو میان نام و برچسب استایل‌ها</label>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="1.5"/>
+              <path d="m13.2 13.2 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <input id="searchInput" type="search" autocomplete="off" placeholder="جستجو در استایل‌ها…">
+          </div>
+        </div>
+
+        <aside class="language-note" aria-label="توضیح دربارهٔ استایل‌های فارسی">
+          <span class="note-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M10 9v4.4m0-7.1h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <p>حروف انگلیسی تنوع بیشتری در یونیکد تزئینی دارند؛ برای فارسی، متن اصلی خوانا می‌ماند و با قاب و فونت‌های دستگاه تزئین می‌شود.</p>
+        </aside>
+      </section>
+
+      <section class="results-section" aria-labelledby="results-title">
+        <div class="results-heading">
+          <div>
+            <div class="section-kicker">گالری تو</div>
+            <h2 id="results-title">استایلی که به اسمت میاد</h2>
+          </div>
+          <div class="result-total"><span class="result-orb" aria-hidden="true"></span><span id="resultsSummary" aria-live="polite">۰ استایل</span></div>
+        </div>
+        <p class="results-subtitle">روی هر کارت یا دکمهٔ کپی بزن تا همان نمونه به کلیپ‌بوردت برود.</p>
+        <div id="styleGrid" class="style-grid"></div>
+        <div id="emptyState" class="empty-state">
+          <span class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 44 44" fill="none">
+              <rect x="7" y="7" width="30" height="30" rx="10" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M15 22h14m-7-7v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <p id="emptyMessage">نامت را بنویس تا ۸۲ ایدهٔ استایل را ببینی.</p>
+          <span class="empty-hint">لازم نیست دکمه‌ای بزنی؛ همه‌چیز همین‌جا آماده می‌شود.</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="#" aria-label="بازگشت به بالای صفحه">اسم‌نگار <span aria-hidden="true">✦</span></a>
+      <p>ساخته‌شده برای نمایش و کپی استایل نام</p>
+      <a class="admin-back" href="admin.html">پنل مدیریت</a>
+      <span class="footer-local"><span aria-hidden="true"></span> ثبت نام فقط هنگام کپی</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

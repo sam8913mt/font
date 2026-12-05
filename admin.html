@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b14">
+  <title>پنل مدیریت | اسم‌نگار</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <div class="page-shell admin-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-name">اسم‌نگار</span>
+      </a>
+      <a class="admin-back" href="index.html">بازگشت به سایت</a>
+    </header>
+
+    <main class="admin-main">
+      <section class="admin-intro">
+        <div class="hero-kicker"><span class="kicker-line" aria-hidden="true"></span><span>مدیریت سایت</span></div>
+        <h1>گزارش <span>استفاده</span></h1>
+        <p>نام و استایل زمانی ثبت می‌شود که بازدیدکننده نمونه‌ای را کپی کند.</p>
+      </section>
+
+      <section id="loginPanel" class="admin-panel" aria-labelledby="loginTitle">
+        <div class="panel-heading">
+          <div class="heading-mark" aria-hidden="true">↗</div>
+          <div><h2 id="loginTitle">ورود ادمین</h2><p>برای مشاهدهٔ گزارش‌ها وارد شو.</p></div>
+        </div>
+        <form id="loginForm" class="admin-login-form">
+          <label for="usernameInput">نام کاربری</label>
+          <input id="usernameInput" name="username" type="text" autocomplete="username" required>
+          <label for="passwordInput">رمز عبور</label>
+          <input id="passwordInput" name="password" type="password" autocomplete="current-password" required>
+          <button class="admin-primary-button" type="submit">ورود به پنل</button>
+        </form>
+        <p id="loginMessage" class="admin-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="logsPanel" class="admin-panel logs-panel" hidden aria-labelledby="logsTitle">
+        <div class="logs-heading">
+          <div><div class="section-kicker">گزارش کپی‌ها</div><h2 id="logsTitle">نام‌های استفاده‌شده</h2></div>
+          <div class="logs-actions">
+            <span id="logCount" class="log-count">۰ مورد</span>
+            <button id="refreshButton" class="admin-secondary-button" type="button">به‌روزرسانی</button>
+            <button id="logoutButton" class="admin-secondary-button" type="button">خروج</button>
+          </div>
+        </div>
+        <p id="logsMessage" class="admin-message" role="status" aria-live="polite"></p>
+        <div class="logs-table-wrap">
+          <table class="logs-table">
+            <thead><tr><th>نام واردشده</th><th>استایل کپی‌شده</th><th>زمان</th></tr></thead>
+            <tbody id="logsBody"></tbody>
+          </table>
+        </div>
+        <p class="admin-footnote">این گزارش نام و استایل را نگه می‌دارد؛ نشانی IP یا اطلاعات دستگاه ثبت نمی‌شود.</p>
+      </section>
+    </main>
+    <footer class="site-footer"><p>اسم‌نگار · پنل مدیریت</p><a class="admin-back" href="index.html">صفحهٔ اصلی</a></footer>
+  </div>
+</body>
+</html>
